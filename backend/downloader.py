@@ -33,7 +33,8 @@ def get_video_info(url):
         "quiet": True,
         "skip_download": True,
         "noplaylist": True,
-        "js_runtimes": {"node": {}}
+        "js_runtimes": {"node": {}},
+        "extractor_args": {"youtube": {"player_client": ["android"]}}
     }
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
         info = ydl.extract_info(url, download=False)
@@ -54,7 +55,8 @@ def process_download(url, download_type, quality):
         "quiet": True,
         "noplaylist": True,
         "js_runtimes": {"node": {}},
-        "outtmpl": os.path.join(DOWNLOAD_DIR, "%(id)s.%(ext)s")
+        "outtmpl": os.path.join(DOWNLOAD_DIR, "%(id)s.%(ext)s"),
+        "extractor_args": {"youtube": {"player_client": ["android"]}}
     }
 
     if download_type == "Video":
